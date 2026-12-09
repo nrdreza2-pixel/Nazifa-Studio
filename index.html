@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f5ff">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="নাজিফা স্টুডিও"><title>নাজিফা স্টুডিও</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js"></script><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5ff;--cd:#ffffff;--ln:#dde2f5;--tx:#1b1d3f;--mu:#6b7299;--gd:linear-gradient(135deg,#7c4dff,#ff4fa3 58%,#ff9d3c)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 420px at 90% -8%,#e6dcff,transparent),radial-gradient(700px 360px at -10% 30%,#ffe3ef,transparent),var(--bg);color:var(--tx);font:500 15px 'Hind Siliguri',sans-serif;padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 28px)}
+header{display:flex;align-items:center;gap:12px;padding:16px 2px 10px}
+header svg{width:52px;height:52px;filter:drop-shadow(0 6px 14px #7c4dff44)}
+h1{margin:0;font:800 22px Sora,'Hind Siliguri',sans-serif;letter-spacing:.2px;background:var(--gd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);font-size:13px}
+input,select,textarea{width:100%;background:#f7f8ff;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;color:var(--tx);font:inherit;margin-top:6px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #ffb938;outline-offset:1px}
+label{display:block;margin-top:12px;font-size:13px;color:var(--mu)}
+label.ck{display:flex;gap:8px;align-items:center;color:var(--tx)}label.ck input{width:auto;margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:999px;padding:8px 16px;font:600 14px inherit;font-family:inherit}
+.chip.on{background:var(--gd);color:#fff;border-color:transparent;box-shadow:0 4px 16px #7c4dff55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.card{position:relative;background:linear-gradient(160deg,#fff,#f1f3ff);border:1px solid var(--ln);border-radius:24px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:10px;min-height:112px;cursor:pointer;transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card b{font-size:15px;line-height:1.3}
+.ic{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;font-size:22px;background:#f7f8ff;border:1px solid #e0d6ff}
+.st{position:absolute;top:10px;right:10px;border:0;background:none;color:#c4c9e6;font-size:20px;padding:4px}
+.st.on{color:#ffb938}
+.btn{display:block;width:100%;margin-top:14px;padding:14px 18px;border:0;border-radius:999px;background:var(--gd);color:#fff;font:700 16px 'Hind Siliguri',sans-serif;box-shadow:0 8px 22px #7c4dff55,inset 0 1px 0 #fff8;transition:transform .12s}
+.btn:before{content:"⚡ "}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:#fff;color:var(--tx);box-shadow:none;border:1px solid var(--ln)}.btn.alt:before{content:""}
+button[hidden]{display:none}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.r3>:first-child{flex:2}
+.sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;transform:translateY(100%);transition:transform .25s;z-index:5;padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 40px)}
+.sheet.on{transform:none}
+.bar{display:flex;align-items:center;gap:12px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+.bar b{font-size:18px}
+.bk{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:999px;padding:8px 16px;font:600 14px inherit;font-family:inherit}
+.pv{width:100%;border-radius:12px;margin-top:14px;background:#fff}
+.pad{width:100%;background:#fff;border-radius:16px;touch-action:none;margin-top:10px}
+.out{margin-top:16px;background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:6px 16px;line-height:1.9}
+.out p{margin:6px 0;display:flex;justify-content:space-between;gap:10px}.out b{color:#6a3df0}
+.mu{color:var(--mu)}
+.big{font:800 84px Sora,sans-serif;text-align:center;margin:18px 0 6px;background:var(--gd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tap{padding:34px 0;font-size:20px}
+.qr img{display:block;margin:14px auto;max-width:260px;border-radius:12px}
+.doc{background:#fff;color:#111;padding:22px;border-radius:10px;margin-top:14px;font-size:14px;line-height:1.7}
+.doc table{width:100%;border-collapse:collapse;margin:10px 0}.doc td,.doc th{border:1px solid #333;padding:5px 7px;text-align:left}
+.lk{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;background:var(--cd);border:1px solid var(--ln);border-radius:999px;color:var(--tx);padding:14px 20px;font:600 15px inherit;font-family:inherit}
+.lk:after{content:"↗";color:#ffb938}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#6a3df0;color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;transition:.25s;z-index:9;pointer-events:none;max-width:90%;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+input[type=file]{border-radius:999px;border:2px dashed #b7a4ff;background:#fff;padding:8px}
+input[type=file]::file-selector-button{border:0;border-radius:999px;padding:10px 18px;margin-right:12px;background:var(--gd);color:#fff;font:700 14px 'Hind Siliguri',sans-serif;box-shadow:0 4px 12px #7c4dff44}
+input:not([type=file]):not([type=color]):not([type=range]):not([type=checkbox]),select{border-radius:999px;padding:13px 18px;font-weight:600;border:2px solid var(--ln);background:#fff}
+textarea{border-radius:24px;border:2px solid var(--ln);background:#fff;padding:14px 18px}
+input[type=color]{height:46px;padding:4px;border-radius:999px}
+input[type=range]{accent-color:#7c4dff;padding:0}
+label{font-weight:700;color:var(--tx)}
+.bar b{background:var(--gd);color:#fff;padding:8px 16px;border-radius:999px;font-size:15px}
+.card{box-shadow:0 8px 20px #7c4dff14}.chip{font-weight:700;border-width:2px}
+.btn{font-size:17px;letter-spacing:.2px;text-shadow:0 1px 2px #0003}
+.btn.alt{border:2px solid #d4c9ff;color:#5b34d6;text-shadow:none}
+.out{box-shadow:0 8px 20px #7c4dff12}a.lk{color:var(--tx)}
+</style></head><body>
+<header>
+<svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset=".55" stop-color="#ff4fa3"/><stop offset="1" stop-color="#ffa63d"/></linearGradient></defs><rect x="4" y="12" width="56" height="42" rx="14" fill="url(#lg)"/><path d="M22 12l4-6h12l4 6z" fill="#7c4dff"/><circle cx="32" cy="33" r="15" fill="#fff"/><path d="M32 33V20a13 13 0 0 1 11.3 6.5z" fill="#ff4fa3"/><path d="M32 33l11.3-6.5A13 13 0 0 1 43.3 39.5z" fill="#ffa63d"/><path d="M32 33l11.3 6.5A13 13 0 0 1 32 46z" fill="#19c37d"/><path d="M32 33V46a13 13 0 0 1-11.3-6.5z" fill="#2aa7ff"/><path d="M32 33l-11.3 6.5A13 13 0 0 1 20.7 26.5z" fill="#7c4dff"/><path d="M32 33l-11.3-6.5A13 13 0 0 1 32 20z" fill="#ffd23f"/><circle cx="32" cy="33" r="4.5" fill="#fff"/><circle cx="51" cy="21" r="2.6" fill="#fff"/></svg>
+<div><h1>নাজিফা স্টুডিও</h1><div class="sub" id="hi">ডিজিটাল স্টুডিওর সব টুল এক জায়গায়</div></div>
+</header>
+<input id="q" placeholder="🔍 টুল খুঁজুন…" autocomplete="off">
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<div class="sheet" id="sheet"><div class="bar"><button class="bk" id="bk">← ফিরুন</button><b id="st"></b></div><div id="sb"></div></div>
+<div id="toast"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#f3f5ff');tg.setBackgroundColor('#f3f5ff');const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u)$('#hi').textContent='স্বাগতম, '+u.first_name}catch(e){}}
+const LS={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+const go=u=>tg?tg.openLink(u):window.open(u,'_blank');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rd=f=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(f)});
+const save=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();toast('সেভ হচ্ছে: '+n)};
+const tob=(c,t='image/jpeg',q=.92)=>new Promise(r=>c.toBlob(r,t,q));
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const pdfOf=(c,n)=>{const d=new jspdf.jsPDF('p','mm','a4');d.addImage(c.toDataURL('image/jpeg',.93),'JPEG',0,0,210,297);save(d.output('blob'),n)};
+const elPDF=async(e,n)=>{const c=await html2canvas(e,{scale:Math.max(2,1600/e.offsetWidth),backgroundColor:'#fff'});const d=new jspdf.jsPDF('p','mm','a4');d.addImage(c.toDataURL('image/jpeg',.95),'JPEG',0,0,210,Math.min(297,210*c.height/c.width));save(d.output('blob'),n)};
+const prev=(c,p)=>{p.width=620;p.height=Math.round(620*c.height/c.width);p.getContext('2d').drawImage(c,0,0,p.width,p.height)};
+const calc=(el,F,fn)=>{el.innerHTML=F.map(([k,l,v,t])=>`<label>${l}</label><input id="${k}" type="${t||'number'}" step="any" value="${v??''}">`).join('')+'<div id="out" class="out"></div>';const u=()=>{const o={};F.forEach(([k])=>o[k]=$('#'+k,el).value);$('#out',el).innerHTML=fn(o)};el.oninput=u;u()};
+const P=(a,b)=>`<p><span>${a}</span><b>${b}</b></p>`,N=(v,d=2)=>(+v).toLocaleString('en-US',{maximumFractionDigits:d});
+
+const doc=(el,F,tpl,name)=>{el.innerHTML=F.map(([k,l,t])=>t=='ta'?`<label>${l}</label><textarea id="${k}" rows="5"></textarea>`:`<label>${l}</label><input id="${k}" ${t=='f'?'type="file" accept="image/*"':''}>`).join('')+'<button class="btn" id="go">প্রিভিউ দেখুন</button><div id="dc" class="doc" hidden></div><button class="btn" id="pf" hidden>PDF সেভ</button>';
+ $('#go',el).onclick=()=>{const v={};F.forEach(([k,,t])=>{const e=$('#'+k,el);v[k]=t=='f'?(e.files[0]?URL.createObjectURL(e.files[0]):''):esc(e.value).replace(/\n/g,'<br>')});const d=$('#dc',el);d.hidden=false;d.innerHTML=tpl(v);$('#pf',el).hidden=false};$('#pf',el).onclick=()=>elPDF($('#dc',el),name)};
+const imgT=(el,S,draw,name)=>{el.innerHTML='<label>ছবি</label><input type="file" id="a" accept="image/*">'+S.map(([k,l,mn,mx,v])=>`<label>${l}</label><input type="range" id="${k}" min="${mn}" max="${mx}" value="${v}">`).join('')+'<canvas id="pv" class="pv"></canvas><button class="btn" id="sv">PNG সেভ</button>';let im;
+ const run=()=>{if(!im)return;const o={};S.forEach(([k])=>o[k]=+$('#'+k,el).value);const c=draw(im,o);prev(c,$('#pv',el));return c};
+ $('#a',el).onchange=async e=>{im=await rd(e.target.files[0]);run()};el.oninput=run;$('#sv',el).onclick=async()=>{const c=run();c?save(await tob(c,'image/png'),name):toast('ছবি দিন')}};
+
+const T=[
+{id:'idpdf',g:'ph',i:'🪪',n:'ID কার্ড A4 PDF',f(el){
+ el.innerHTML=`<label>সামনের ছবি</label><input type="file" id="a" accept="image/*"><label>পিছনের ছবি</label><input type="file" id="b" accept="image/*"><label class="ck"><input type="checkbox" id="m" checked> ম্যাজিক ফিল্টার (লেখা স্পষ্ট)</label><button class="btn" id="go">A4 PDF সেভ</button><button class="btn alt" id="jp">A4 JPG সেভ</button><canvas id="pv" class="pv"></canvas>`;
+ const build=async()=>{const fs=[$('#a',el).files[0],$('#b',el).files[0]].filter(Boolean);if(!fs.length){toast('ছবি দিন');return}const c=mk(2480,3508),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2480,3508);if($('#m',el).checked)x.filter='contrast(1.25) brightness(1.05)';let y=320;for(const f of fs){x.drawImage(await rd(f),734,y,1011,636);y+=796}x.filter='none';prev(c,$('#pv',el));return c};
+ $('#go',el).onclick=async()=>{const c=await build();c&&pdfOf(c,'id-card.pdf')};$('#jp',el).onclick=async()=>{const c=await build();c&&save(await tob(c),'id-card.jpg')}}},
+{id:'photo',g:'ph',i:'📸',n:'পাসপোর্ট/স্ট্যাম্প ফটো প্রিন্ট',f(el){
+ const S={'পাসপোর্ট 1.5×1.9 ইঞ্চি':[1.5,1.9],'স্ট্যাম্প 22×27 মিমি':[.866,1.063],'জয়েন্ট 1.9×1.5 ইঞ্চি':[1.9,1.5],'USA 2×2 ইঞ্চি':[2,2],'NID সাইজ 3.37×2.12':[3.37,2.12],'4R 4×6 ইঞ্চি':[4,6],'UK/Schengen 35×45 মিমি':[1.378,1.772],'সৌদি/ভিসা 4×6 সেমি':[1.575,2.362],'চীন ভিসা 33×48 মিমি':[1.299,1.89]};
+ el.innerHTML=`<label>ছবি</label><input type="file" id="a" accept="image/*"><label>সাইজ</label><select id="s">${Object.keys(S).map(k=>`<option>${k}</option>`).join('')}</select><div class="row"><div><label>কপি (০ = পুরো পেজ)</label><input id="n" type="number" value="0" min="0"></div><div><label>ব্রাইটনেস %</label><input id="br" type="number" value="100"></div></div><label class="ck"><input type="checkbox" id="bd" checked> বর্ডার লাইন</label><button class="btn" id="go">A4 PDF সেভ</button><button class="btn alt" id="jp">A4 JPG সেভ</button><canvas id="pv" class="pv"></canvas>`;
+ const build=async()=>{const f=$('#a',el).files[0];if(!f){toast('ছবি দিন');return}const i=await rd(f),[w,h]=S[$('#s',el).value].map(v=>Math.round(v*300)),g=24,m=60,c=mk(2480,3508),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2480,3508);const cols=Math.floor((2480-2*m+g)/(w+g)),rows=Math.floor((3508-2*m+g)/(h+g));if(cols<1||rows<1){toast('এই সাইজ A4-এ ধরে না');return}const n=Math.min(+$('#n',el).value||cols*rows,cols*rows),sc=Math.max(w/i.width,h/i.height),sw=w/sc,sh=h/sc,bf=`brightness(${$('#br',el).value||100}%)`;for(let k=0;k<n;k++){const px=m+(k%cols)*(w+g),py=m+Math.floor(k/cols)*(h+g);x.filter=bf;x.drawImage(i,(i.width-sw)/2,(i.height-sh)/2,sw,sh,px,py,w,h);x.filter='none';if($('#bd',el).checked){x.strokeStyle='#000';x.lineWidth=2;x.strokeRect(px,py,w,h)}}prev(c,$('#pv',el));return c};
+ $('#go',el).onclick=async()=>{const c=await build();c&&pdfOf(c,'photos.pdf')};$('#jp',el).onclick=async()=>{const c=await build();c&&save(await tob(c),'photos.jpg')}}},
+{id:'i2p',g:'ph',i:'📑',n:'ইমেজ → PDF (একাধিক)',f(el){
+ el.innerHTML=`<label>ছবি বাছুন (একাধিক)</label><input type="file" id="a" accept="image/*" multiple><button class="btn" id="go">PDF বানান</button>`;
+ $('#go',el).onclick=async()=>{const fs=[...$('#a',el).files];if(!fs.length)return toast('ছবি দিন');const d=new jspdf.jsPDF('p','mm','a4');for(let k=0;k<fs.length;k++){const i=await rd(fs[k]),s=Math.min(1,2000/Math.max(i.width,i.height)),c=mk(i.width*s|0,i.height*s|0);c.getContext('2d').drawImage(i,0,0,c.width,c.height);const r=Math.min(200/c.width,287/c.height),w=c.width*r,h=c.height*r;if(k)d.addPage();d.addImage(c.toDataURL('image/jpeg',.85),'JPEG',(210-w)/2,(297-h)/2,w,h)}save(d.output('blob'),'images.pdf')}}},
+{id:'cmp',g:'ph',i:'🗜️',n:'ইমেজ কম্প্রেসার (KB)',f(el){
+ el.innerHTML=`<label>ছবি</label><input type="file" id="a" accept="image/*"><label>টার্গেট সাইজ (KB)</label><input id="k" type="number" value="100"><button class="btn" id="go">কম্প্রেস ও সেভ</button><p id="r" class="mu"></p>`;
+ $('#go',el).onclick=async()=>{const f=$('#a',el).files[0];if(!f)return toast('ছবি দিন');const i=await rd(f),kb=+$('#k',el).value;let s=1,b=null;for(let t=0;t<6&&!b;t++){const c=mk(i.width*s|0,i.height*s|0);c.getContext('2d').drawImage(i,0,0,c.width,c.height);let lo=.05,hi=.95;for(let q=0;q<7;q++){const m=(lo+hi)/2,x=await tob(c,'image/jpeg',m);if(x.size/1024<=kb){b=x;lo=m}else hi=m}s*=.8}if(!b)return toast('এত ছোট করা সম্ভব নয়');$('#r',el).textContent=`আগে ${f.size/1024|0} KB → এখন ${b.size/1024|0} KB`;save(b,'compressed.jpg')}}},
+{id:'cvt',g:'ph',i:'🔄',n:'ইমেজ কনভার্টার',f(el){
+ el.innerHTML=`<label>ছবি (একাধিক চলবে)</label><input type="file" id="a" accept="image/*" multiple><label>ফরম্যাট</label><select id="t"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select><button class="btn" id="go">কনভার্ট ও সেভ</button>`;
+ $('#go',el).onclick=async()=>{const fs=[...$('#a',el).files];if(!fs.length)return toast('ছবি দিন');const t=$('#t',el).value;for(const f of fs){const i=await rd(f),c=mk(i.width,i.height),x=c.getContext('2d');if(t=='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(i,0,0);save(await tob(c,t,.9),f.name.replace(/\.\w+$/,'')+'.'+t.split('/')[1].replace('jpeg','jpg'));await new Promise(r=>setTimeout(r,500))}}}},
+{id:'sig',g:'ph',i:'✍️',n:'ডিজিটাল সিগনেচার প্যাড',f(el){
+ el.innerHTML=`<canvas id="c" class="pad" width="700" height="300"></canvas><label>কলমের মোটা: <span id="v">4</span></label><input type="range" id="w" min="1" max="14" value="4"><button class="btn" id="sv">স্বচ্ছ PNG সেভ</button><button class="btn alt" id="cl">মুছুন</button>`;
+ const c=$('#c',el),x=c.getContext('2d');x.lineCap=x.lineJoin='round';x.strokeStyle='#111';let d=0;const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*700/r.width,(e.clientY-r.top)*300/r.height]};
+ c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);x.lineWidth=$('#w',el).value;x.beginPath();x.moveTo(...p(e))};c.onpointermove=e=>{if(d){x.lineTo(...p(e));x.stroke()}};c.onpointerup=()=>d=0;
+ $('#w',el).oninput=e=>$('#v',el).textContent=e.target.value;$('#cl',el).onclick=()=>x.clearRect(0,0,700,300);$('#sv',el).onclick=async()=>save(await tob(c,'image/png'),'signature.png')}},
+{id:'bill',g:'dc',i:'🧾',n:'ইনভয়েস / কোটেশন / মেমো',f(el){
+ el.innerHTML=`<select id="t"><option>ইনভয়েস</option><option>কোটেশন</option><option>ক্যাশ মেমো</option></select><input id="sn" placeholder="দোকান/প্রতিষ্ঠানের নাম"><input id="sa" placeholder="ঠিকানা ও মোবাইল"><input id="cn" placeholder="ক্রেতার নাম"><input id="ca" placeholder="ক্রেতার ঠিকানা/মোবাইল"><label>আইটেম</label><div id="rows"></div><button class="btn alt" id="ad">+ আইটেম যোগ</button><div class="row"><input id="ds" type="number" placeholder="ডিসকাউন্ট ৳"><input id="pd" type="number" placeholder="জমা ৳"></div><button class="btn" id="go">প্রিভিউ দেখুন</button><div id="dc" class="doc" hidden></div><button class="btn" id="pf" hidden>PDF সেভ</button>`;
+ const add=()=>{const r=document.createElement('div');r.className='row r3';r.innerHTML='<input placeholder="বিবরণ"><input type="number" placeholder="পরিমাণ"><input type="number" placeholder="দর">';$('#rows',el).append(r)};add();add();$('#ad',el).onclick=add;
+ $('#go',el).onclick=()=>{let tot=0,tr='';$$('#rows .row',el).forEach((r,k)=>{const[a,b,c]=$$('input',r);if(!a.value)return;const s=(+b.value||1)*(+c.value||0);tot+=s;tr+=`<tr><td>${k+1}</td><td>${esc(a.value)}</td><td>${b.value||1}</td><td>${c.value||0}</td><td>${s}</td></tr>`});const ds=+$('#ds',el).value||0,pd=+$('#pd',el).value||0,nt=tot-ds,d=$('#dc',el);d.hidden=false;d.innerHTML=`<h2 style="margin:0;text-align:center">${esc($('#sn',el).value||'আপনার প্রতিষ্ঠান')}</h2><p style="text-align:center;margin:2px 0 14px">${esc($('#sa',el).value)}</p><h3 style="text-align:center;border-top:2px solid #111;border-bottom:2px solid #111;padding:6px 0">${$('#t',el).value}</h3><p>তারিখ: ${new Date().toLocaleDateString('bn-BD')}<br>ক্রেতা: ${esc($('#cn',el).value)}<br>${esc($('#ca',el).value)}</p><table><tr><th>#</th><th>বিবরণ</th><th>পরিমাণ</th><th>দর</th><th>মোট</th></tr>${tr}</table><p style="text-align:right">মোট: ৳${tot}<br>ডিসকাউন্ট: ৳${ds}<br><b>সর্বমোট: ৳${nt}</b><br>জমা: ৳${pd}<br><b>বাকি: ৳${nt-pd}</b></p><p style="margin-top:40px;display:flex;justify-content:space-between"><span>ক্রেতার স্বাক্ষর</span><span>কর্তৃপক্ষের স্বাক্ষর</span></p>`;$('#pf',el).hidden=false};
+ $('#pf',el).onclick=()=>elPDF($('#dc',el),'bill.pdf')}},
+{id:'ltr',g:'dc',i:'📝',n:'নোটিশ / হলফনামা / জিডি / আবেদন',f(el){
+ const D=()=>new Date().toLocaleDateString('bn-BD');
+ const L={'নোটিশ':v=>`<h2 style="text-align:center">নোটিশ</h2><p>তারিখ: ${D()}</p><p><b>বিষয়:</b> ${v.s}</p><p>${v.t}</p><p style="margin-top:50px">${v.n}<br>${v.a}</p>`,
+ 'হলফনামা':v=>`<h2 style="text-align:center">হলফনামা</h2><p>আমি ${v.n}, পিতা: ${v.p}, ঠিকানা: ${v.a}, সজ্ঞানে ও স্বেচ্ছায় হলফপূর্বক ঘোষণা করিতেছি যে, ${v.t}। উপরোক্ত বক্তব্য সত্য ও সঠিক।</p><p style="margin-top:60px">হলফকারীর স্বাক্ষর<br>${v.n}</p>`,
+ 'জিডি আবেদন':v=>`<p>তারিখ: ${D()}</p><p>বরাবর,<br>ভারপ্রাপ্ত কর্মকর্তা<br>............ থানা।</p><p><b>বিষয়: ${v.s}</b></p><p>জনাব, সবিনয় নিবেদন এই যে, আমি ${v.n}, পিতা: ${v.p}, ঠিকানা: ${v.a}, মোবাইল: ${v.m}। ${v.t}। অতএব বিষয়টি জিডিভুক্ত করার জন্য বিনীত অনুরোধ জানাচ্ছি।</p><p style="margin-top:50px">বিনীত,<br>${v.n}</p>`,
+ 'ছুটির আবেদন':v=>`<p>তারিখ: ${D()}</p><p>বরাবর,<br>প্রধান/ব্যবস্থাপক<br>............</p><p><b>বিষয়: ${v.s}</b></p><p>জনাব, বিনীত নিবেদন এই যে, ${v.t}। অতএব আমাকে উক্ত সময়ের জন্য ছুটি মঞ্জুর করতে মহোদয়ের সদয় মর্জি হয়।</p><p style="margin-top:50px">আপনার বিশ্বস্ত,<br>${v.n}<br>মোবাইল: ${v.m}</p>`};
+ el.innerHTML=`<select id="t">${Object.keys(L).map(k=>`<option>${k}</option>`).join('')}</select><input id="n" placeholder="আপনার নাম"><input id="p" placeholder="পিতা/স্বামীর নাম"><input id="a" placeholder="ঠিকানা"><input id="m" placeholder="মোবাইল"><input id="s" placeholder="বিষয়"><textarea id="x" rows="5" placeholder="বিস্তারিত লিখুন"></textarea><p class="mu">ড্রাফট মাত্র। স্ট্যাম্প বা আইনি কাজে প্রিন্টের আগে যাচাই করে নিন।</p><button class="btn" id="go">প্রিভিউ দেখুন</button><div id="dc" class="doc" hidden></div><button class="btn" id="pf" hidden>PDF সেভ</button>`;
+ $('#go',el).onclick=()=>{const v={};['n','p','a','m','s'].forEach(k=>v[k]=esc($('#'+k,el).value)||'............');v.t=esc($('#x',el).value).replace(/\n/g,'<br>')||'............';const d=$('#dc',el);d.hidden=false;d.innerHTML=L[$('#t',el).value](v);$('#pf',el).hidden=false};
+ $('#pf',el).onclick=()=>elPDF($('#dc',el),'letter.pdf')}},
+{id:'usd',g:'ca',i:'💵',n:'ডলার ⇄ টাকা',f(el){
+ calc(el,[['v','পরিমাণ',100],['r','রেট (১ USD = ? ৳)',122]],o=>P(`${N(o.v)} USD`,`৳ ${N(o.v*o.r)}`)+P(`${N(o.v)} টাকা`,`$ ${N(o.v/o.r)}`));
+ fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{$('#r',el).value=j.rates.BDT.toFixed(2);el.dispatchEvent(new Event('input'));toast('লাইভ রেট বসেছে')}).catch(()=>toast('লাইভ রেট পাইনি, নিজে লিখুন'))}},
+{id:'age',g:'ca',i:'🎂',n:'বয়স ক্যালকুলেটর',f(el){
+ calc(el,[['b','জন্ম তারিখ','','date']],o=>{if(!o.b)return P('জন্ম তারিখ দিন','');const b=new Date(o.b),n=new Date();let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}let nx=new Date(n.getFullYear(),b.getMonth(),b.getDate());if(nx<n)nx.setFullYear(n.getFullYear()+1);return P('বয়স',`${y} বছর ${m} মাস ${d} দিন`)+P('পরের জন্মদিন',Math.ceil((nx-n)/864e5)+' দিন পরে')})}},
+{id:'land',g:'ca',i:'🏞️',n:'জমির পরিমাপ',f(el){
+ calc(el,[['l','গড় দৈর্ঘ্য (ফুট)',''],['w','গড় প্রস্থ (ফুট)','']],o=>{const s=o.l*o.w||0;return P('বর্গফুট',N(s))+P('শতাংশ (১ = ৪৩৫.৬ বর্গফুট)',N(s/435.6))+P('কাঠা (১ = ৭২০ বর্গফুট)',N(s/720))+P('বিঘা (২০ কাঠা)',N(s/14400,3))+P('একর',N(s/43560,4))})}},
+{id:'unit',g:'ca',i:'📏',n:'উচ্চতা ও ওজন কনভার্টার',f(el){
+ calc(el,[['f','ফুট',5],['i','ইঞ্চি',6],['k','ওজন (কেজি)',60]],o=>P('উচ্চতা',N((o.f*12+ +o.i)*2.54)+' সেমি')+P('ওজন',N(o.k*2.20462)+' পাউন্ড'))}},
+{id:'cost',g:'ca',i:'🖨️',n:'ফটোকপি খরচ ক্যালকুলেটর',f(el){
+ calc(el,[['a','রিমের দাম ৳ (৫০০ পাতা)',600],['b','কালি/টোনারের দাম ৳',1500],['c','কালিতে কত পাতা হবে',3000],['d','বিদ্যুৎ/অন্যান্য প্রতি পাতা ৳',.1],['e','বিক্রি দাম প্রতি পাতা ৳',2]],o=>{const c=o.a/500+o.b/o.c+ +o.d;return P('খরচ প্রতি পাতা','৳ '+N(c,2))+P('লাভ প্রতি পাতা','৳ '+N(o.e-c,2))+P('১০০ পাতায় লাভ','৳ '+N((o.e-c)*100,0))})}},
+{id:'qr',g:'ut',i:'🔳',n:'QR কোড জেনারেটর',f(el){
+ el.innerHTML=`<textarea id="t" rows="3" placeholder="লিংক বা লেখা"></textarea><div class="row"><div><label>রং</label><input id="fg" type="color" value="#000000"></div><div><label>ব্যাকগ্রাউন্ড</label><input id="bg" type="color" value="#ffffff"></div></div><button class="btn" id="go">QR বানান</button><div id="q" class="qr"></div><button class="btn alt" id="sv" hidden>PNG সেভ</button>`;
+ $('#go',el).onclick=()=>{const t=$('#t',el).value;if(!t)return toast('লেখা দিন');const q=$('#q',el);q.innerHTML='';new QRCode(q,{text:t,width:512,height:512,colorDark:$('#fg',el).value,colorLight:$('#bg',el).value,correctLevel:QRCode.CorrectLevel.M});$('#sv',el).hidden=false};
+ $('#sv',el).onclick=async()=>save(await tob($('#q canvas',el),'image/png'),'qr.png')}},
+{id:'bar',g:'ut',i:'▮▯▮',n:'বারকোড জেনারেটর',f(el){
+ el.innerHTML=`<input id="t" placeholder="নম্বর/লেখা"><label>ফরম্যাট</label><select id="f"><option>CODE128</option><option>EAN13</option><option>EAN8</option><option>UPC</option><option>CODE39</option><option>ITF14</option><option>MSI</option><option>pharmacode</option><option>codabar</option></select><button class="btn" id="go">বারকোড বানান</button><canvas id="c" class="pv" hidden></canvas><button class="btn alt" id="sv" hidden>PNG সেভ</button>`;
+ $('#go',el).onclick=()=>{try{JsBarcode($('#c',el),$('#t',el).value,{format:$('#f',el).value,displayValue:true,margin:20,background:'#fff'});$('#c',el).hidden=false;$('#sv',el).hidden=false}catch(e){toast('এই ফরম্যাটে ডাটা ঠিক নয় (EAN13 = ১২/১৩ ডিজিট)')}};
+ $('#sv',el).onclick=async()=>save(await tob($('#c',el),'image/png'),'barcode.png')}},
+{id:'wa',g:'ut',i:'💬',n:'WhatsApp টেক্সট ফরম্যাটার',f(el){
+ el.innerHTML=`<textarea id="t" rows="6" placeholder="মেসেজ লিখুন, তারপর লেখা সিলেক্ট করে বাটন চাপুন"></textarea><div class="chips">${[['B','*'],['I','_'],['S','~'],['</>','```']].map(([l,c])=>`<button class="chip" data-c="${c}">${l}</button>`).join('')}</div><button class="btn" id="sd">WhatsApp-এ পাঠান</button><button class="btn alt" id="cp">কপি করুন</button>`;
+ $$('[data-c]',el).forEach(b=>b.onclick=()=>{const t=$('#t',el),c=b.dataset.c,s=t.selectionStart,e=t.selectionEnd;t.setRangeText(c+t.value.slice(s,e)+c,s,e,'end');t.focus()});
+ $('#sd',el).onclick=()=>go('https://wa.me/?text='+encodeURIComponent($('#t',el).value));$('#cp',el).onclick=()=>navigator.clipboard.writeText($('#t',el).value).then(()=>toast('কপি হয়েছে'))}},
+{id:'tas',g:'ut',i:'📿',n:'ডিজিটাল তাসবিহ',f(el){
+ let n=LS.g('tz')||0;el.innerHTML=`<div class="big" id="n"></div><button class="btn tap" id="tp">গণনা করুন</button><div class="row"><button class="btn alt" id="un">↩ আনডু</button><button class="btn alt" id="rs">রিসেট</button></div>`;
+ const u=()=>{$('#n',el).textContent=n;LS.s('tz',n)};$('#tp',el).onclick=()=>{n++;tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred('light');u()};$('#un',el).onclick=()=>{n=Math.max(0,n-1);u()};$('#rs',el).onclick=()=>{n=0;u()};u()}},
+{id:'lnk',g:'ut',i:'🌐',n:'সরকারি অনলাইন সেবা লিংক',f(el){
+ const K=[['জন্ম/মৃত্যু নিবন্ধন যাচাই','https://everify.bdris.gov.bd'],['পরীক্ষার রেজাল্ট','https://eboardresults.com'],['সমাজসেবা ভাতা আবেদন','https://dss.bhata.gov.bd/online-application'],['ই-পাসপোর্ট','https://www.epassport.gov.bd'],['NID সেবা','https://services.nidw.gov.bd'],['চাকরির খবর (BDJobs)','https://bdjobs.com'],['ট্রেন টিকিট','https://eticket.railway.gov.bd'],['ভূমি উন্নয়ন কর','https://ldtax.gov.bd'],['বিমান বাংলাদেশ','https://www.biman-airlines.com']];
+ el.innerHTML=K.map(([n,u])=>`<button class="lk" data-u="${u}">${n}</button>`).join('')+'<p class="mu">লিংক সরকারি সাইটে বদলাতে পারে।</p>';$$('[data-u]',el).forEach(b=>b.onclick=()=>go(b.dataset.u))}},
+{id:'ocr',g:'ph',i:'🔤',n:'ছবি → লেখা (OCR)',f(el){el.innerHTML='<label>ছবি</label><input type="file" id="a" accept="image/*"><label>ভাষা</label><select id="l"><option value="ben+eng">বাংলা + English</option><option value="eng">English</option><option value="ben">বাংলা</option></select><button class="btn" id="go">লেখা বের করুন</button><p id="r" class="mu"></p><textarea id="t" rows="8"></textarea><button class="btn alt" id="cp">কপি</button>';
+ $('#go',el).onclick=async()=>{const f=$('#a',el).files[0];if(!f)return toast('ছবি দিন');$('#r',el).textContent='প্রসেস হচ্ছে… প্রথমবার ভাষা ফাইল নামাতে সময় লাগে';try{const{data}=await Tesseract.recognize(f,$('#l',el).value);$('#t',el).value=data.text;$('#r',el).textContent='হয়েছে'}catch(e){$('#r',el).textContent='ব্যর্থ: ইন্টারনেট চেক করুন'}};$('#cp',el).onclick=()=>navigator.clipboard.writeText($('#t',el).value).then(()=>toast('কপি হয়েছে'))}},
+{id:'pmg',g:'ph',i:'📚',n:'PDF মার্জ ও স্প্লিট',f(el){el.innerHTML='<label>PDF ফাইল (মার্জে একাধিক)</label><input type="file" id="a" accept="application/pdf" multiple><button class="btn" id="mg">মার্জ করুন</button><label>স্প্লিট: পেজ রেঞ্জ</label><input id="rg" placeholder="1-3,5"><button class="btn alt" id="sp">রেঞ্জ আলাদা করুন</button>';const L=PDFLib,sv=async o=>new Blob([await o.save()],{type:'application/pdf'});
+ $('#mg',el).onclick=async()=>{const fs=[...$('#a',el).files];if(fs.length<2)return toast('কমপক্ষে ২টি PDF দিন');const o=await L.PDFDocument.create();for(const f of fs){const d=await L.PDFDocument.load(await f.arrayBuffer());(await o.copyPages(d,d.getPageIndices())).forEach(p=>o.addPage(p))}save(await sv(o),'merged.pdf')};
+ $('#sp',el).onclick=async()=>{const f=$('#a',el).files[0];if(!f)return toast('PDF দিন');const d=await L.PDFDocument.load(await f.arrayBuffer()),ix=[];$('#rg',el).value.split(',').forEach(s=>{const[a,b]=s.split('-').map(Number);for(let k=a;k<=(b||a);k++)if(k>=1&&k<=d.getPageCount())ix.push(k-1)});if(!ix.length)return toast('রেঞ্জ ঠিক নয়');const o=await L.PDFDocument.create();(await o.copyPages(d,ix)).forEach(p=>o.addPage(p));save(await sv(o),'split.pdf')}}},
+{id:'pdfx',g:'ph',i:'🖼️',n:'PDF → ইমেজ / PDF কম্প্রেস',f(el){el.innerHTML='<label>PDF ফাইল</label><input type="file" id="a" accept="application/pdf"><button class="btn" id="im">প্রতি পেজ JPG সেভ</button><label>কম্প্রেস কোয়ালিটি % (কম = ছোট)</label><input type="number" id="q" value="50"><button class="btn alt" id="cm">PDF কম্প্রেস করুন</button><p id="r" class="mu"></p>';pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const pg=async(sc,fn)=>{const f=$('#a',el).files[0];if(!f)return toast('PDF দিন');const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let k=1;k<=d.numPages;k++){const p=await d.getPage(k),v=p.getViewport({scale:sc}),c=mk(v.width|0,v.height|0);await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;await fn(c,k);$('#r',el).textContent=`${k}/${d.numPages} পেজ হয়েছে`}};
+ $('#im',el).onclick=()=>pg(2,async(c,k)=>{save(await tob(c),`page-${k}.jpg`);await new Promise(r=>setTimeout(r,500))});
+ $('#cm',el).onclick=async()=>{let o;await pg(1.4,(c,k)=>{if(!o)o=new jspdf.jsPDF({unit:'px',format:[c.width,c.height],hotfixes:['px_scaling']});else o.addPage([c.width,c.height]);o.addImage(c.toDataURL('image/jpeg',($('#q',el).value||50)/100),'JPEG',0,0,c.width,c.height)});o&&save(o.output('blob'),'compressed.pdf')}}},
+{id:'heic',g:'ph',i:'🍎',n:'iPhone HEIC → JPG',f(el){el.innerHTML='<label>HEIC ছবি</label><input type="file" id="a" accept=".heic,.heif,image/heic" multiple><button class="btn" id="go">JPG বানান</button>';$('#go',el).onclick=async()=>{for(const f of $('#a',el).files){try{const b=await heic2any({blob:f,toType:'image/jpeg',quality:.9});save(Array.isArray(b)?b[0]:b,f.name.replace(/\.\w+$/,'')+'.jpg')}catch(e){toast('এই ফাইল পড়া যায়নি')}await new Promise(r=>setTimeout(r,500))}}}},
+{id:'enh',g:'ph',i:'✨',n:'ইমেজ এনহান্সার',f(el){imgT(el,[['b','উজ্জ্বলতা',50,160,105],['c','কনট্রাস্ট',50,200,115],['s','কালার',0,250,115]],(i,o)=>{const c=mk(i.width,i.height),x=c.getContext('2d');x.filter=`brightness(${o.b}%) contrast(${o.c}%) saturate(${o.s}%)`;x.drawImage(i,0,0);return c},'enhanced.png')}},
+{id:'scn',g:'ph',i:'📄',n:'ডকুমেন্ট ম্যাজিক স্ক্যান',f(el){imgT(el,[['c','কনট্রাস্ট',100,400,220],['b','উজ্জ্বলতা',80,180,115],['g','সাদা-কালো (১ = হ্যাঁ)',0,1,1]],(i,o)=>{const c=mk(i.width,i.height),x=c.getContext('2d');x.filter=`${o.g?'grayscale(1) ':''}contrast(${o.c}%) brightness(${o.b}%)`;x.drawImage(i,0,0);return c},'scan.png')}},
+{id:'crp',g:'ph',i:'✂️',n:'ইমেজ ক্রপ',f(el){imgT(el,[['l','বাম থেকে %',0,45,0],['t','উপর থেকে %',0,45,0],['r','ডান থেকে %',0,45,0],['b','নিচ থেকে %',0,45,0]],(i,o)=>{const sx=i.width*o.l/100,sy=i.height*o.t/100,w=i.width*(100-o.l-o.r)/100,h=i.height*(100-o.t-o.b)/100,c=mk(w|0,h|0);c.getContext('2d').drawImage(i,sx,sy,w,h,0,0,c.width,c.height);return c},'cropped.png')}},
+{id:'bgr',g:'ph',i:'🪄',n:'একরঙা ব্যাকগ্রাউন্ড রিমুভার',f(el){imgT(el,[['t','সহনশীলতা',5,150,45]],(i,o)=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=mk(i.width*s|0,i.height*s|0),x=c.getContext('2d');x.drawImage(i,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data,r=p[0],g=p[1],b=p[2];for(let k=0;k<p.length;k+=4)if(Math.hypot(p[k]-r,p[k+1]-g,p[k+2]-b)<o.t)p[k+3]=0;x.putImageData(d,0,0);return c},'no-bg.png')}},
+{id:'cv',g:'dc',i:'👤',n:'বায়োডাটা / CV মেকার',f(el){doc(el,[['ph','ছবি','f'],['n','নাম'],['p','পিতার নাম'],['m','মাতার নাম'],['d','জন্ম তারিখ'],['r','ধর্ম'],['h','উচ্চতা'],['b','রক্তের গ্রুপ'],['e','শিক্ষাগত যোগ্যতা','ta'],['s','অভিজ্ঞতা/দক্ষতা','ta'],['a','ঠিকানা'],['t','মোবাইল'],['em','ইমেইল']],v=>`<div style="display:flex;justify-content:space-between;align-items:center"><h1 style="margin:0">${v.n||'নাম'}</h1>${v.ph?`<img src="${v.ph}" style="width:90px;height:110px;object-fit:cover;border:2px solid #7c4dff">`:''}</div><hr><table>${[['পিতা',v.p],['মাতা',v.m],['জন্ম তারিখ',v.d],['ধর্ম',v.r],['উচ্চতা',v.h],['রক্তের গ্রুপ',v.b],['মোবাইল',v.t],['ইমেইল',v.em],['ঠিকানা',v.a]].filter(x=>x[1]).map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table><h3>শিক্ষাগত যোগ্যতা</h3><p>${v.e}</p><h3>অভিজ্ঞতা/দক্ষতা</h3><p>${v.s}</p>`,'biodata.pdf')}},
+{id:'exam',g:'dc',i:'🏫',n:'পরীক্ষার প্রশ্নপত্র মেকার',f(el){doc(el,[['i','প্রতিষ্ঠানের নাম'],['x','পরীক্ষার নাম'],['c','শ্রেণি'],['s','বিষয়'],['t','সময়'],['m','পূর্ণমান'],['q','প্রশ্নসমূহ (প্রতি লাইনে একটি)','ta']],v=>`<h2 style="text-align:center;margin:0">${v.i}</h2><p style="text-align:center;margin:2px 0">${v.x} | শ্রেণি: ${v.c} | বিষয়: ${v.s}</p><p style="display:flex;justify-content:space-between;border-bottom:2px solid #111"><span>সময়: ${v.t}</span><span>পূর্ণমান: ${v.m}</span></p><ol>${v.q.split('<br>').filter(Boolean).map(x=>`<li style="margin-bottom:10px">${x}</li>`).join('')}</ol>`,'question.pdf')}},
+{id:'tbl',g:'dc',i:'📊',n:'টেবিল / স্যালারি শীট / রুটিন',f(el){doc(el,[['h','শিরোনাম'],['q','কমা দিয়ে লিখুন, প্রথম লাইন হেডার (যেমন: নাম,বেতন,বোনাস)','ta']],v=>{const R=v.q.split('<br>').filter(Boolean).map(l=>l.split(',').map(c=>c.trim()));if(!R.length)return'';const n=R[0].length,S=Array(n).fill(0),num=Array(n).fill(true);R.slice(1).forEach(r=>r.forEach((c,k)=>{if(c===''||isNaN(c))num[k]=false;else S[k]+=+c}));return`<h2 style="text-align:center">${v.h}</h2><table><tr>${R[0].map(c=>`<th>${c}</th>`).join('')}</tr>${R.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}<tr><td><b>মোট</b></td>${S.slice(1).map((s,k)=>`<td><b>${num[k+1]?s:''}</b></td>`).join('')}</tr></table>`},'table.pdf')}},
+{id:'vcd',g:'dc',i:'💼',n:'ভিজিটিং কার্ড মেকার',f(el){doc(el,[['n','নাম'],['t','পদবি/পেশা'],['c','প্রতিষ্ঠান'],['m','মোবাইল'],['e','ইমেইল/ওয়েবসাইট'],['a','ঠিকানা']],v=>`<div style="width:100%;aspect-ratio:3.5/2;border-radius:14px;padding:18px;color:#fff;background:linear-gradient(135deg,#7c4dff,#ff4fa3 60%,#ff9d3c);display:flex;flex-direction:column;justify-content:space-between"><div><h2 style="margin:0">${v.n}</h2><div>${v.t}</div></div><div style="font-size:13px"><b>${v.c}</b><br>📞 ${v.m}<br>✉ ${v.e}<br>📍 ${v.a}</div></div>`,'visiting-card.pdf')}},
+{id:'sid',g:'dc',i:'🎓',n:'স্টুডেন্ট ID কার্ড',f(el){doc(el,[['ph','ছবি','f'],['i','প্রতিষ্ঠান'],['n','শিক্ষার্থীর নাম'],['c','শ্রেণি'],['r','রোল'],['f','পিতার নাম'],['b','রক্তের গ্রুপ'],['m','মোবাইল']],v=>`<div style="max-width:340px;margin:auto;border:2px solid #7c4dff;border-radius:14px;overflow:hidden"><div style="background:linear-gradient(135deg,#7c4dff,#ff4fa3);color:#fff;text-align:center;padding:8px;font-weight:700">${v.i}</div><div style="display:flex;gap:12px;padding:12px">${v.ph?`<img src="${v.ph}" style="width:85px;height:105px;object-fit:cover;border-radius:8px">`:''}<div style="line-height:1.6"><b>${v.n}</b><br>শ্রেণি: ${v.c} | রোল: ${v.r}<br>পিতা: ${v.f}<br>রক্ত: ${v.b}<br>মোবাইল: ${v.m}</div></div></div>`,'student-id.pdf')}},
+{id:'dt',g:'ca',i:'📅',n:'তারিখ কনভার্টার (ইং-বাংলা-হিজরি)',f(el){const M=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'],bn=n=>(+n).toLocaleString('bn-BD',{useGrouping:false}),lp=y=>y%4==0&&(y%100||y%400==0);
+ calc(el,[['d','ইংরেজি তারিখ',new Date().toISOString().slice(0,10),'date']],o=>{if(!o.d)return P('তারিখ দিন','');const d=new Date(o.d+'T00:00:00');let Y=d.getFullYear();if(d<new Date(Y,3,14))Y--;let r=Math.round((d-new Date(Y,3,14))/864e5),k=0;const L=[31,31,31,31,31,31,30,30,30,30,lp(Y+1)?30:29,30];while(r>=L[k]){r-=L[k];k++}let h='';try{h=new Intl.DateTimeFormat('bn-BD-u-ca-islamic',{dateStyle:'long'}).format(d).replace(/\s*যুগ$/,'')}catch(e){}return P('বাংলা',`${bn(r+1)} ${M[k]} ${bn(Y-593)}`)+P('হিজরি (±১ দিন)',h||'—')+P('বার',d.toLocaleDateString('bn-BD',{weekday:'long'}))})}},
+{id:'trn',g:'ut',i:'🌍',n:'ইংরেজি ⇄ বাংলা অনুবাদ',f(el){el.innerHTML='<select id="d"><option value="en|bn">English → বাংলা</option><option value="bn|en">বাংলা → English</option></select><textarea id="t" rows="4" placeholder="লিখুন (সর্বোচ্চ ৫০০ অক্ষর)"></textarea><button class="btn" id="go">অনুবাদ করুন</button><textarea id="o" rows="4" readonly></textarea><button class="btn alt" id="cp">কপি</button>';
+ $('#go',el).onclick=async()=>{try{const j=await(await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent($('#t',el).value)+'&langpair='+$('#d',el).value)).json();$('#o',el).value=j.responseData.translatedText}catch(e){toast('ইন্টারনেট সমস্যা')}};$('#cp',el).onclick=()=>navigator.clipboard.writeText($('#o',el).value).then(()=>toast('কপি হয়েছে'))}},
+{id:'bng',g:'ut',i:'🔡',n:'বাংলা → Banglish',f(el){const M={'অ':'o','আ':'a','ই':'i','ঈ':'i','উ':'u','ঊ':'u','ঋ':'ri','এ':'e','ঐ':'oi','ও':'o','ঔ':'ou','ক':'k','খ':'kh','গ':'g','ঘ':'gh','ঙ':'ng','চ':'ch','ছ':'chh','জ':'j','ঝ':'jh','ঞ':'n','ট':'t','ঠ':'th','ড':'d','ঢ':'dh','ণ':'n','ত':'t','থ':'th','দ':'d','ধ':'dh','ন':'n','প':'p','ফ':'f','ব':'b','ভ':'bh','ম':'m','য':'j','র':'r','ল':'l','শ':'sh','ষ':'sh','স':'s','হ':'h','ড়':'r','ঢ়':'rh','য়':'y','ৎ':'t','ং':'ng','ঃ':'h','ঁ':'n'},V={'া':'a','ি':'i','ী':'i','ু':'u','ূ':'u','ৃ':'ri','ে':'e','ৈ':'oi','ো':'o','ৌ':'ou','্':'','়':''},C=new Set([...'কখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহড়ঢ়য়']);
+ el.innerHTML='<textarea id="t" rows="5" placeholder="বাংলা লিখুন"></textarea><div class="out" id="o">…</div><button class="btn" id="cp">কপি করুন</button>';
+ $('#t',el).oninput=()=>{const a=[...$('#t',el).value];let o='';a.forEach((ch,k)=>{const n=a[k+1];if(V[ch]!==undefined)o+=V[ch];else{const dg='০১২৩৪৫৬৭৮৯'.indexOf(ch);o+=M[ch]??(dg>=0?dg:ch);if(C.has(ch)&&n&&C.has(n))o+='o'}});$('#o',el).textContent=o||'…'};$('#cp',el).onclick=()=>navigator.clipboard.writeText($('#o',el).textContent).then(()=>toast('কপি হয়েছে'))}},
+{id:'emg',g:'ut',i:'🚨',n:'জরুরি ফোন নম্বর',f(el){const K=[['জাতীয় জরুরি সেবা','999'],['ফায়ার সার্ভিস','102'],['নারী ও শিশু নির্যাতন প্রতিরোধ','109'],['শিশু সহায়তা','1098'],['সরকারি তথ্য সেবা','333'],['স্বাস্থ্য বাতায়ন','16263'],['দুর্নীতি দমন কমিশন','106'],['জাতীয় আইনগত সহায়তা','16430']];el.innerHTML=K.map(([n,t])=>`<a class="lk" href="tel:${t}" style="text-decoration:none"><span>${n}</span><b>${t}</b></a>`).join('')+'<p class="mu">নম্বর বদলাতে পারে। জরুরি সময়ে ৯৯৯।</p>'}}
+];
+
+const G={all:'সব',fav:'⭐ প্রিয়',ph:'ফটো ও ফাইল',dc:'ডকুমেন্ট',ca:'ক্যালকুলেটর',ut:'ইউটিলিটি'};
+let cur='all',q='',fav=LS.g('fav')||[];
+const render=()=>{$('#chips').innerHTML=Object.entries(G).map(([k,v])=>`<button class="chip ${k==cur?'on':''}" data-k="${k}">${v}</button>`).join('');
+ const L=T.filter(t=>(cur=='all'||(cur=='fav'?fav.includes(t.id):t.g==cur))&&t.n.includes(q));
+ $('#grid').innerHTML=L.map(t=>`<div class="card" data-id="${t.id}"><span class="ic" style="background:hsl(${T.indexOf(t)*37%360} 95% 93%);border-color:hsl(${T.indexOf(t)*37%360} 80% 82%)">${t.i}</span><b>${t.n}</b><button class="st ${fav.includes(t.id)?'on':''}" data-s="${t.id}">★</button></div>`).join('')||'<p class="mu">কোনো টুল পাওয়া যায়নি। অন্য নামে খুঁজুন।</p>'};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){fav=fav.includes(s.dataset.s)?fav.filter(x=>x!=s.dataset.s):[...fav,s.dataset.s];LS.s('fav',fav);render();return}
+ const h=e.target.closest('[data-k]');if(h){cur=h.dataset.k;render();return}
+ const c=e.target.closest('.card');if(c)openTool(c.dataset.id)});
+$('#q').oninput=e=>{q=e.target.value.trim();render()};
+function addCam(b){$$('input[type=file]',b).forEach(inp=>{if(!/image/.test(inp.accept)||/heic/.test(inp.accept))return;const cam=document.createElement('input');cam.type='file';cam.accept='image/*';cam.setAttribute('capture','environment');cam.hidden=true;const bt=document.createElement('button');bt.type='button';bt.className='btn alt';bt.textContent='📷 ক্যামেরা দিয়ে তুলুন';bt.onclick=()=>cam.click();cam.onchange=()=>{const dt=new DataTransfer();[...cam.files].forEach(f=>dt.items.add(f));inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}));toast('ছবি যুক্ত হয়েছে')};inp.after(bt,cam)})}
+let isOpen=false;
+function openTool(id){const t=T.find(x=>x.id==id),b=$('#sb');$('#st').textContent=t.i+' '+t.n;b.innerHTML='';b.oninput=b.onchange=null;$('#sheet').classList.add('on');$('#sheet').scrollTop=0;try{t.f(b);addCam(b)}catch(e){console.error(e);toast('টুল চালু হয়নি, আবার চেষ্টা করুন')}
+ if(!isOpen){try{history.pushState({t:id},'','#'+id)}catch(e){}}isOpen=true;if(tg){tg.BackButton.show();tg.BackButton.offClick(closeTool);tg.BackButton.onClick(closeTool)}}
+function hideTool(){isOpen=false;$('#sheet').classList.remove('on');tg&&tg.BackButton.hide()}
+function closeTool(){if(isOpen&&history.state&&history.state.t)history.back();else hideTool()}
+window.addEventListener('popstate',()=>{if(isOpen)hideTool()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&isOpen)closeTool()});
+try{history.replaceState({},'',location.pathname+location.search)}catch(e){}
+$('#bk').onclick=closeTool;render();
+const svg=$('header svg').outerHTML.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"'),iu='data:image/svg+xml,'+encodeURIComponent(svg);
+document.head.insertAdjacentHTML('beforeend',`<link rel="icon" href="${iu}">`);
+const ico=s=>new Promise(r=>{const i=new Image;i.onload=()=>{const c=mk(s,s);c.getContext('2d').drawImage(i,0,0,s,s);r(c.toDataURL('image/png'))};i.onerror=()=>r(iu);i.src=iu});
+Promise.all([ico(192),ico(512)]).then(([a,b])=>{document.head.insertAdjacentHTML('beforeend',`<link rel="apple-touch-icon" href="${a}">`);const m={name:'নাজিফা স্টুডিও',short_name:'নাজিফা',display:'standalone',start_url:'.',background_color:'#f3f5ff',theme_color:'#f3f5ff',icons:[{src:a,sizes:'192x192',type:'image/png'},{src:b,sizes:'512x512',type:'image/png'}]},l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.append(l)});
+
+</script></body></html>
